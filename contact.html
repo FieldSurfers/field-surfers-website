@@ -1,56 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Contact | Field Surfers</title>
-    <link rel="stylesheet" href="css/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Discuss research collaborations or an offline field task with Field Surfer Systems.">
+<title>Contact | Field Surfer Systems</title>
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="site.js"></script>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <a href="index.html"><img src="images/logo.png" alt="Field Surfers Logo" class="logo"></a>
-            <h1>Contact Field Surfers</h1>
-        </header>
-
-        <nav aria-label="Primary">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="research.html">Research</a>
-            <a href="contact.html">Contact</a>
-            <a href="geometry.html">Geometry Viewer</a>
-        </nav>
-
-        <main>
-            <section class="contact-form">
-                <h2>Contact Field Surfers</h2>
-                <p>
-                    Want to connect, collaborate, or just say what’s on your mind?  
-                    Drop a message below and we’ll ride the resonance together.
-                </p>
-                <form action="https://formspree.io/f/mqaqvepg" method="POST">
-                    <label for="name">Name</label><br>
-                    <input type="text" id="name" name="name" required><br><br>
-                    
-                    <label for="email">Email</label><br>
-                    <input type="email" id="email" name="email" required><br><br>
-                    
-                    <!-- Optional Phone Number
-                    <label for="phone">Phone Number (optional)</label><br>
-                    <input type="tel" id="phone" name="phone"><br><br>
-                    -->
-                    
-                    <label for="message">Message</label><br>
-                    <textarea id="message" name="message" rows="6" required></textarea><br><br>
-                    
-                    <button type="submit">Send</button>
-                </form>
-            </section>
-        </main>
-
-        <footer>
-            <p>&copy; 2025 Field Surfers. For the Minds That Fly.</p>
-        </footer>
-    </div>
-</body>
-</html>
-
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="images/logo.png" alt="" width="54" height="54">Field Surfer Systems</a>
+<button class="menu" hidden aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Primary"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="geometry.html">Geometry Viewer</a><a href="contact.html" aria-current="page"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Contact</a></nav></div></header>
+<main id="main"><div class="intro"><div class="wrap"><div class="kicker"><svg aria-hidden="true" viewBox="0 0 32 32" width="22" height="22" fill="currentColor"><path d="M16 0C14 13 13 14 0 16C13 18 14 19 16 32C18 19 19 18 32 16C19 14 18 13 16 0Z"/></svg>Contact</div><h1>Work <em>with us.</em></h1><p>Tell us about a field task that needs to work offline, or propose a way to test what a small model remembers.</p></div></div>
+<div class="wrap"><section class="row"><div><div class="tag">Research inquiries</div><h2>Start a conversation</h2><p>Use a fictional example. Leave out names of other people, exact locations, private logs and unpublished research.</p><a class="line" href="research.html#partners">Read the proposal</a></div>
+<div class="copy"><form id="contact" method="post" action="https://formspree.io/f/mqaqvepg">
+<label for="name">Your name</label>
+<input type="text" id="name" name="name" autocomplete="name" maxlength="120" required>
+<label for="email">Email address</label>
+<input type="email" id="email" name="email" autocomplete="email" required>
+<label for="message">Your idea</label>
+<textarea id="message" name="message" rows="6" maxlength="3000" required placeholder="What would you like to test?"></textarea>
+<p id="notice">When you send this message, Formspree processes your name, email address and message for Field Surfer Systems. Please leave out confidential information.</p>
+<button class="btn" type="submit" aria-describedby="notice">Send message</button>
+</form></div></section></div></main>
+<footer><div class="wrap"><div><strong>Field Surfer Systems</strong><span lang="la">Pro mentibus quae volant</span></div><div><a href="about.html">About</a><a href="research.html#partners">Collaboration</a><a href="https://github.com/FieldSurfers/field-surfers-website">GitHub</a><a href="contact.html">Contact</a></div></div></footer>
+</body></html>

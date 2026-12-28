@@ -1,220 +1,27 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>W-DLRA Geometry Viewer</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <style>
-        .geometry-panel {
-            background: rgba(32, 36, 65, 0.95);
-            border-radius: 16px;
-            box-shadow: 0 2px 16px #090c1c88;
-            padding: 24px;
-            margin: 22px 0;
-        }
-
-        .geometry-panel h3 {
-            color: #ffe566;
-            margin-top: 0;
-        }
-
-        .geometry-view {
-            background: rgba(21, 25, 36, 0.95);
-            border: 1px solid #324074;
-            border-radius: 10px;
-            padding: 14px;
-            min-height: 180px;
-            overflow: auto;
-        }
-
-        .geometry-view svg {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            color: #d3eafe;
-        }
-
-        th,
-        td {
-            border: 1px solid #324074;
-            padding: 10px;
-            text-align: left;
-        }
-
-        th {
-            background: #273259;
-            color: #78e7ff;
-        }
-
-        .actions {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 18px;
-        }
-
-        .button,
-        button {
-            color: #fff;
-            background: #273259;
-            border: none;
-            border-radius: 10px;
-            padding: 10px 16px;
-            text-decoration: none;
-            font-weight: 500;
-            cursor: pointer;
-        }
-
-        .button:hover,
-        button:hover {
-            background: #00aaff;
-            color: #23293c;
-        }
-
-        .status {
-            margin-top: 10px;
-            color: #ace8f9;
-            font-size: 0.95em;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Inspect a public W-DLRA text graph and its metrics.">
+<title>Geometry Viewer | Field Surfer Systems</title>
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="site.js"></script>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <img src="images/logo.png" alt="Field Surfers Logo" class="logo">
-            <h1>W-DLRA Geometry Viewer</h1>
-            <p class="tagline">Latest Thinking Geometry Artifacts</p>
-        </header>
-
-        <nav aria-label="Primary">
-            <a href="index.html">Home</a>
-            <a href="about.html">About</a>
-            <a href="research.html">Research</a>
-            <a href="contact.html">Contact</a>
-            <a href="geometry.html">Geometry Viewer</a>
-        </nav>
-
-        <main>
-            <section class="geometry-panel">
-                <h3>Geometry Graph (SVG)</h3>
-                <div id="svgContainer" class="geometry-view" aria-live="polite">Loading graph.svg...</div>
-                <p id="svgStatus" class="status"></p>
-            </section>
-
-            <section class="geometry-panel">
-                <h3>Geometry Metrics</h3>
-                <div class="geometry-view">
-                    <table id="metricsTable">
-                        <thead>
-                            <tr>
-                                <th>Metric</th>
-                                <th>Value</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td colspan="2">Loading metrics.json...</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p id="metricsStatus" class="status"></p>
-            </section>
-
-            <section class="geometry-panel">
-                <h3>Actions</h3>
-                <div class="actions">
-                    <a class="button" href="W-DLRA/01_FIELD/geometry/graph.json" download>Download raw graph.json</a>
-                    <button type="button" id="refreshButton">Refresh Geometry</button>
-                </div>
-            </section>
-        </main>
-
-        <footer>
-            <p>&copy; 2026 Field Surfers. For the Minds That Fly.</p>
-        </footer>
-    </div>
-
-    <script>
-        async function loadSvg() {
-            const svgContainer = document.getElementById('svgContainer');
-            const svgStatus = document.getElementById('svgStatus');
-
-            try {
-                const response = await fetch('W-DLRA/01_FIELD/geometry/graph.svg', { cache: 'no-store' });
-                if (!response.ok) {
-                    throw new Error('Could not load graph.svg (' + response.status + ')');
-                }
-
-                const svgText = await response.text();
-                svgContainer.innerHTML = svgText;
-                svgStatus.textContent = 'Loaded W-DLRA/01_FIELD/geometry/graph.svg';
-            } catch (error) {
-                svgContainer.textContent = 'Unable to load graph.svg';
-                svgStatus.textContent = error.message;
-            }
-        }
-
-        function flattenMetrics(data, prefix = '') {
-            const rows = [];
-
-            Object.entries(data).forEach(([key, value]) => {
-                const label = prefix ? prefix + '.' + key : key;
-
-                if (value !== null && typeof value === 'object' && !Array.isArray(value)) {
-                    rows.push(...flattenMetrics(value, label));
-                } else {
-                    rows.push({ metric: label, value: Array.isArray(value) ? value.join(', ') : value });
-                }
-            });
-
-            return rows;
-        }
-
-        async function loadMetrics() {
-            const tbody = document.querySelector('#metricsTable tbody');
-            const metricsStatus = document.getElementById('metricsStatus');
-
-            try {
-                const response = await fetch('W-DLRA/01_FIELD/geometry/metrics.json', { cache: 'no-store' });
-                if (!response.ok) {
-                    throw new Error('Could not load metrics.json (' + response.status + ')');
-                }
-
-                const metrics = await response.json();
-                const rows = flattenMetrics(metrics);
-
-                if (rows.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="2">No metrics available.</td></tr>';
-                } else {
-                    tbody.innerHTML = rows
-                        .map((row) => '<tr><td>' + row.metric + '</td><td>' + row.value + '</td></tr>')
-                        .join('');
-                }
-
-                metricsStatus.textContent = 'Loaded W-DLRA/01_FIELD/geometry/metrics.json';
-            } catch (error) {
-                tbody.innerHTML = '<tr><td colspan="2">Unable to load metrics.json</td></tr>';
-                metricsStatus.textContent = error.message;
-            }
-        }
-
-        function bindActions() {
-            const refreshButton = document.getElementById('refreshButton');
-            refreshButton.addEventListener('click', () => {
-                window.location.reload();
-            });
-        }
-
-        loadSvg();
-        loadMetrics();
-        bindActions();
-    </script>
-</body>
-</html>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="index.html"><img src="images/logo.png" alt="" width="54" height="54">Field Surfer Systems</a>
+<button class="menu" hidden aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Primary"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="geometry.html" aria-current="page">Geometry Viewer</a><a href="contact.html"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Contact</a></nav></div></header>
+<main id="main"><div class="intro"><div class="wrap"><div class="kicker"><svg aria-hidden="true" viewBox="0 0 32 32" width="22" height="22" fill="currentColor"><path d="M16 0C14 13 13 14 0 16C13 18 14 19 16 32C18 19 19 18 32 16C19 14 18 13 16 0Z"/></svg>W-DLRA · Public example</div><h1>Geometry <em>Viewer</em></h1><p>Follow a passage about coastal sensors from sentences to clauses to key phrases. This map comes from observable text and recorded events.</p></div></div><div class="wrap viewer"><div><h2>Sample graph</h2><p>Scroll to explore the full-size diagram.</p>
+<div class="graph" tabindex="0" aria-label="Scrollable text graph"><img src="W-DLRA/01_FIELD/geometry/graph.svg" width="920" height="1450" alt="Three columns link full sentences to individual clauses and then key phrases. The first sentence about coastal sensors links to overlapping, coverage and resilient."></div></div>
+<aside><h3>About the sample</h3><p>The first sentence reads “A resilient coastal sensor network should use overlapping coverage so one buoy can support another when waves disrupt readings.” Select the raw file to inspect every connection.</p><a class="btn" download="graph.json" href="W-DLRA/01_FIELD/geometry/graph.json">Download graph.json</a><div class="actions"><button hidden class="btn" id="refresh" type="button">Refresh geometry</button></div>
+<p id="update" role="status">Showing the bundled sample metrics.</p>
+<h3>Graph metrics</h3>
+<table id="counts"><tr><th scope="row">Nodes</th><td>33</td></tr><tr><th scope="row">Edges</th><td>30</td></tr><tr><th scope="row">Events</th><td>2</td></tr><tr><th scope="row">Clauses</th><td>8</td></tr><tr><th scope="row">Elaborates</th><td>8</td></tr><tr><th scope="row">Supports</th><td>22</td></tr></table>
+<details><summary>More metrics</summary><table id="metrics"><tr><th scope="row">Repetition ratio</th><td>0.0</td></tr><tr><th scope="row">Contradiction flags</th><td>None</td></tr><tr><th scope="row">Contradiction count</th><td>0</td></tr><tr><th scope="row">Novelty</th><td>0.8837</td></tr><tr><th scope="row">Compression ratio</th><td>4.9</td></tr><tr><th scope="row">Branching factor</th><td>2.7273</td></tr><tr><th scope="row">Relation entropy</th><td>0.8366</td></tr></table></details>
+<p>These are automated labels. A count of zero contradiction flags cannot establish that every statement is consistent.</p>
+<a class="line" href="https://github.com/FieldSurfers/field-surfers-website/tree/main/W-DLRA/01_FIELD/geometry/">View public source files</a></aside></div></main>
+<footer><div class="wrap"><div><strong>Field Surfer Systems</strong><span lang="la">Pro mentibus quae volant</span></div><div><a href="about.html">About</a><a href="research.html#partners">Collaboration</a><a href="https://github.com/FieldSurfers/field-surfers-website">GitHub</a><a href="contact.html">Contact</a></div></div></footer>
+</body></html>
